@@ -18,7 +18,7 @@
 - Cup mode must never expose unrevealed roll results in visible text or `history` prior to explicit `revealCup()`.
 - `nginx.conf` must NOT emit `X-Frame-Options: DENY` or `SAMEORIGIN` so Web Workplace cross-origin `iframe` embedding works.
 - Must work cleanly on iOS WebKit where `navigator.vibrate` is absent and `DeviceMotionEvent.requestPermission` requires a user gesture under HTTPS.
-- All code lives in standalone repo `/Users/fitz/works/workplace-dice`; `im-platform` remains untouched.
+- All code lives in standalone repo `bebebus/workplace-dice` with zero host-app dependencies.
 
 ## Review Focus
 
@@ -438,7 +438,7 @@ git commit -m "feat: implement mobile-first H5 dice tabletop UI, icons, and offl
 
 **Interfaces:**
 - Consumes: `public/` static assets.
-- Produces: Ready-to-run `nginx:alpine` Docker image, standalone Nginx vhost config, and operator deployment + 简聊管理后台工作台配置 guide.
+- Produces: Ready-to-run `nginx:alpine` Docker image, standalone Nginx vhost config, and operator deployment + workplace integration guide.
 
 - [ ] **Step 1: Write failing config & asset integrity test in `tests/deploy-config.test.mjs`**
 
@@ -492,7 +492,7 @@ Expected: FAIL because `nginx.conf` and `Dockerfile` do not exist yet.
 - `README.md`: Concise Chinese guide covering:
   1. 本地预览与测试命令（`npm run serve`、`npm test`）
   2. 独立服务器部署方式（方式 A：Docker 一键起服务 + 反代 HTTPS；方式 B：直接上传 `public/` 目录到 Nginx / Cloudflare Pages / 静态托管）
-  3. 简聊管理后台「工作台应用管理」配置清单（应用名 `摇骰子`、图标上传 `public/icon.png`、打开方式 `0 网页`、打开位置 `0 端内`、OAuth `关闭`、Web/App 路由填独立服务器 HTTPS 地址）及 HTTPS 启用 iOS 摇一摇的注意事项。
+  3. 管理后台「工作台应用管理」配置清单（应用名 `摇骰子`、图标上传 `public/icon.png`、打开方式 `0 网页`、打开位置 `0 端内`、OAuth `关闭`、Web/App 路由填独立服务器 HTTPS 地址）及 HTTPS 启用 iOS 摇一摇的注意事项。
 
 - [ ] **Step 4: Run full test suite**
 

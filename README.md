@@ -3,7 +3,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![Free Forever](https://img.shields.io/badge/Commercial_Use-Free_Forever-2E7D32.svg)](#开源许可永久免费承诺与赞助)
 
-独立部署的零依赖移动端优先 H5 摇骰子小游戏，可直接嵌入简聊工作台（iOS / Android / Web）。
+独立部署的零依赖移动端优先 H5 摇骰子小游戏，可直接通过移动端 WebView 或桌面端 `iframe` 嵌入各类 IM / 办公工作台（iOS / Android / Web）。
 
 ## 1. 本地预览与测试
 
@@ -49,7 +49,7 @@ server {
 }
 ```
 
-> **重要**：前置反代或 CDN 切勿额外注入 `X-Frame-Options: DENY` 或 `SAMEORIGIN`，否则 Web 端简聊工作台无法通过 `iframe` 跨域加载本应用。仓库内置的 `nginx.conf` 已放行跨域嵌入，并对 `index.html` 与 `sw.js` 禁用强缓存。
+> **重要**：前置反代或 CDN 切勿额外注入 `X-Frame-Options: DENY` 或 `SAMEORIGIN`，否则 Web 端工作台无法通过 `iframe` 跨域加载本应用。仓库内置的 `nginx.conf` 已放行跨域嵌入，并对 `index.html` 与 `sw.js` 禁用强缓存。
 
 ### 方式 B：静态目录托管（Nginx / Cloudflare Pages / 对象存储）
 
@@ -58,9 +58,9 @@ server {
 - **独立 Nginx**：将 `public/` 复制到站点根目录，并参考仓库根目录 `nginx.conf` 配置响应头与缓存策略（`index.html` 与 `sw.js` 使用 `Cache-Control: no-cache, no-store, must-revalidate`）。
 - **Cloudflare Pages / 静态平台**：构建命令留空，输出目录设为 `public`。
 
-## 3. 简聊管理后台「工作台应用管理」配置清单
+## 3. 工作台应用接入参考
 
-登录简聊管理后台，进入 **工作台 → 工作台应用管理 → 新增应用**，按如下参数填写：
+在管理后台的工作台应用管理中新增网页应用，可参考如下参数配置：
 
 | 配置项 | 推荐值 |
 | --- | --- |

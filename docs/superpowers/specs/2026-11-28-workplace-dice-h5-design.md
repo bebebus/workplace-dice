@@ -4,7 +4,7 @@
 |------|-----|
 | 日期 | 2026-11-28 |
 | 状态 | Approved |
-| 仓库 | 独立仓库 `bebebus/workplace-dice`（本地 `/Users/fitz/works/workplace-dice`） |
+| 仓库 | 独立仓库 `bebebus/workplace-dice` |
 | 规模 | 轻量纯静态 H5（零后端、零外部 CDN、零主仓代码改动） |
 
 ## 1. 目标与背景
@@ -29,7 +29,7 @@
 - 不做联机房间、好友对战、排行榜或云端历史同步。
 - 不接入工作台 OAuth 登录、钱包支付或 IM 消息发送。
 - 不引入 Three.js / Babylon.js / Ammo.js 等重型 WebGL 3D 引擎。
-- 不修改 `im-platform` 主仓库中的 Server / Web / Android / iOS / Manager 代码。
+- 不依赖或修改宿主应用代码，以独立静态站方式嵌入运行。
 
 ### 反目标（Anti-Goals）
 
@@ -40,7 +40,7 @@
 
 ## 2. 约束
 
-1. **HTTPS 与完整 URL**：Android `WKWebViewActivity` 与 iOS `WKWebViewVC` 仅支持完整 `http(s)://` 地址；iOS 要求 HTTPS 才开放 `DeviceMotionEvent` 摇一摇权限。
+1. **HTTPS 与完整 URL**：移动端 WebView 容器通常要求完整 `http(s)://` 地址；iOS Safari / WKWebView 要求 HTTPS 才开放 `DeviceMotionEvent` 摇一摇权限。
 2. **多端容器适配**：手机端全屏 WebView（适配安全区 `env(safe-area-inset-*)`），Web 端跨源 `iframe`（桌面宽屏居中牌桌视图）。
 3. **iOS 震动降级**：iOS WebKit 不支持 `navigator.vibrate`，检测不支持时自动平滑降级为音效 + 视觉动画且不报错。
 
