@@ -1,5 +1,8 @@
 # 摇骰子（Workplace Dice）
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![Free Forever](https://img.shields.io/badge/Commercial_Use-Free_Forever-2E7D32.svg)](#开源许可永久免费承诺与赞助)
+
 独立部署的零依赖移动端优先 H5 摇骰子小游戏，可直接嵌入简聊工作台（iOS / Android / Web）。
 
 ## 1. 本地预览与测试
@@ -74,3 +77,37 @@ server {
 - **必须使用 HTTPS**：iOS Safari / WKWebView 仅在 HTTPS 安全上下文下开放 `DeviceMotionEvent.requestPermission()` 动作传感器权限；HTTP 环境下将自动降级为点击「摇一摇」按钮及长按骰盅交互。
 - **权限触发方式**：iOS 首次开启摇一摇时，需在应用内通过用户手势（点击顶栏摇一摇开关或「摇一摇」按钮）授权动作与方向传感器。
 - **离线更新**：应用内置 Service Worker（`public/sw.js`）缓存核心资源，若需发布新版本，同步更新 `sw.js` 中的 `CACHE_NAME` 即可触发客户端静默更新。
+
+---
+
+## 开源许可、永久免费承诺与赞助
+
+> [!IMPORTANT]
+> **允许免费商用 · 永久免费 · 永不出收费高级功能**
+>
+> - 本项目基于 **[Apache License 2.0](./LICENSE)** 开源发布，可免费用于任意个人、开源与商业产品，**零商业授权费、零联网鉴权、无水印、无调用限制**。
+> - 我们郑重承诺**永不收费，永远不会推出任何收费版本、付费解锁或收费的高级功能**——全部功能平等开源，持续免费维护。
+
+### 自愿赞助支持
+
+<table>
+  <tr>
+    <td width="220" align="center" valign="middle">
+      <img src="./docs/assets/sponsor-evm-qr.png" width="196" alt="EVM Sponsor Address QR Code" />
+    </td>
+    <td valign="middle">
+      <p>如果 <strong>Workplace Dice</strong> 为你的产品上线或研发节省了宝贵时间，欢迎通过下方地址或扫码自愿赞助，支持项目持续迭代与真机适配：</p>
+      <p>
+        <img src="https://img.shields.io/badge/ETH-627EEA?style=flat-square&logo=ethereum&logoColor=white" alt="ETH" />
+        <img src="https://img.shields.io/badge/USDT-26A17B?style=flat-square&logo=tether&logoColor=white" alt="USDT" />
+        <img src="https://img.shields.io/badge/USDC-2775CA?style=flat-square" alt="USDC" />
+        <img src="https://img.shields.io/badge/BSC-F0B90B?style=flat-square&logo=binance&logoColor=black" alt="BSC" />
+        <img src="https://img.shields.io/badge/Arbitrum-28A0F0?style=flat-square" alt="Arbitrum" />
+        <img src="https://img.shields.io/badge/Polygon-8247E5?style=flat-square&logo=polygon&logoColor=white" alt="Polygon" />
+      </p>
+      <p><strong>EVM 通用赞助地址（点击右侧按钮一键复制）：</strong></p>
+      <pre><code>0x70Ce069e59B3a5B0e3d83a8500094b6666666666</code></pre>
+      <sub>完全自愿，不与任何功能、授权或技术支持挂钩。感谢每一位支持开源生态的开发者 ❤️</sub>
+    </td>
+  </tr>
+</table>
