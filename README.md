@@ -58,21 +58,7 @@ server {
 - **独立 Nginx**：将 `public/` 复制到站点根目录，并参考仓库根目录 `nginx.conf` 配置响应头与缓存策略（`index.html` 与 `sw.js` 使用 `Cache-Control: no-cache, no-store, must-revalidate`）。
 - **Cloudflare Pages / 静态平台**：构建命令留空，输出目录设为 `public`。
 
-## 3. 工作台应用接入参考
-
-在管理后台的工作台应用管理中新增网页应用，可参考如下参数配置：
-
-| 配置项 | 推荐值 |
-| --- | --- |
-| 应用名称 | `摇骰子` |
-| 应用图标 | 上传仓库内 [`public/icon.png`](public/icon.png)（512×512 PNG） |
-| 打开方式 | `0 网页` |
-| 打开位置 | `0 端内` |
-| OAuth 开关 | `关闭`（本应用无需用户信息授权） |
-| Web 路由 | `https://dice.example.com/`（替换为实际 HTTPS 地址） |
-| App 路由 | `https://dice.example.com/`（替换为实际 HTTPS 地址） |
-
-## 4. 移动端与 iOS 摇一摇注意事项
+## 3. 移动端与 iOS 摇一摇注意事项
 
 - **必须使用 HTTPS**：iOS Safari / WKWebView 仅在 HTTPS 安全上下文下开放 `DeviceMotionEvent.requestPermission()` 动作传感器权限；HTTP 环境下将自动降级为点击「摇一摇」按钮及长按骰盅交互。
 - **权限触发方式**：iOS 首次开启摇一摇时，需在应用内通过用户手势（点击顶栏摇一摇开关或「摇一摇」按钮）授权动作与方向传感器。
