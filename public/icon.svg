@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="walnut" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e3020"/>
+      <stop offset="50%" stop-color="#2e1a10"/>
+      <stop offset="100%" stop-color="#190e08"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6df8d"/>
+      <stop offset="45%" stop-color="#c99a3e"/>
+      <stop offset="100%" stop-color="#7c591b"/>
+    </linearGradient>
+    <radialGradient id="felt" cx="46%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#246e54"/>
+      <stop offset="55%" stop-color="#113e2f"/>
+      <stop offset="100%" stop-color="#082018"/>
+    </radialGradient>
+    <linearGradient id="ivoryBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf3e6"/>
+      <stop offset="100%" stop-color="#ded0b6"/>
+    </linearGradient>
+    <linearGradient id="ivoryFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="65%" stop-color="#f5ead7"/>
+      <stop offset="100%" stop-color="#e3d2b6"/>
+    </linearGradient>
+    <radialGradient id="crimsonPip" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e33636"/>
+      <stop offset="65%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#7f1111"/>
+    </radialGradient>
+    <radialGradient id="inkPip" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#30363d"/>
+      <stop offset="65%" stop-color="#181c20"/>
+      <stop offset="100%" stop-color="#0b0d10"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#04100b" flood-opacity="0.58"/>
+    </filter>
+  </defs>
+
+  <!-- Outer dark walnut badge -->
+  <rect x="16" y="16" width="480" height="480" rx="106" fill="url(#walnut)"/>
+  <rect x="20" y="20" width="472" height="472" rx="102" fill="none" stroke="url(#goldTrim)" stroke-width="5" opacity="0.85"/>
+
+  <!-- Inner emerald velvet felt -->
+  <rect x="40" y="40" width="432" height="432" rx="86" fill="url(#felt)"/>
+  <rect x="52" y="52" width="408" height="408" rx="74" fill="none" stroke="#e5c16c" stroke-width="2.5" opacity="0.32"/>
+
+  <!-- Subtle corner brass accents -->
+  <circle cx="84" cy="84" r="5" fill="#e5c16c" opacity="0.45"/>
+  <circle cx="428" cy="84" r="5" fill="#e5c16c" opacity="0.45"/>
+  <circle cx="84" cy="428" r="5" fill="#e5c16c" opacity="0.45"/>
+  <circle cx="428" cy="428" r="5" fill="#e5c16c" opacity="0.45"/>
+
+  <!-- Back-left die (Face 1: classic Chinese crimson pip) -->
+  <g transform="translate(178 198) rotate(-14)" filter="url(#dropShadow)">
+    <rect x="-82" y="-70" width="164" height="164" rx="34" fill="#bfa986"/>
+    <rect x="-82" y="-82" width="164" height="164" rx="34" fill="url(#ivoryBack)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="0" cy="0" r="28" fill="url(#crimsonPip)"/>
+  </g>
+
+  <!-- Hero front-right die (Face 6: 6 charcoal pips) -->
+  <g transform="translate(314 294) rotate(9)" filter="url(#dropShadow)">
+    <rect x="-98" y="-82" width="196" height="196" rx="40" fill="#bca47e"/>
+    <rect x="-98" y="-98" width="196" height="196" rx="40" fill="url(#ivoryFront)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2.5"/>
+    <circle cx="-46" cy="-50" r="17" fill="url(#inkPip)"/>
+    <circle cx="46" cy="-50" r="17" fill="url(#inkPip)"/>
+    <circle cx="-46" cy="0" r="17" fill="url(#inkPip)"/>
+    <circle cx="46" cy="0" r="17" fill="url(#inkPip)"/>
+    <circle cx="-46" cy="50" r="17" fill="url(#inkPip)"/>
+    <circle cx="46" cy="50" r="17" fill="url(#inkPip)"/>
+  </g>
+</svg>

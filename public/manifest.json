@@ -1,0 +1,25 @@
+{
+  "name": "摇骰子",
+  "short_name": "摇骰子",
+  "description": "随手摇一摇 · 聚会大话骰",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b211a",
+  "theme_color": "#0f2e24",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

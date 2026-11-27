@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2e24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>摇骰子</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="mode-tabs" role="tablist" aria-label="游戏模式">
+        <button
+          type="button"
+          class="mode-tab is-active"
+          id="tabOpen"
+          role="tab"
+          data-mode="open"
+          aria-selected="true"
+        >明牌</button>
+        <button
+          type="button"
+          class="mode-tab"
+          id="tabCup"
+          role="tab"
+          data-mode="cup"
+          aria-selected="false"
+        >骰盅</button>
+      </div>
+
+      <div class="sensory-bar" role="group" aria-label="感官设置">
+        <button
+          type="button"
+          class="toggle-chip"
+          id="btnSound"
+          aria-pressed="true"
+          title="切换音效"
+        >
+          <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/>
+            <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>音效</span>
+        </button>
+
+        <button
+          type="button"
+          class="toggle-chip"
+          id="btnVibrate"
+          aria-pressed="true"
+          title="切换震动反馈"
+        >
+          <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="4" width="10" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 8.5v7M20 8.5v7M11 17h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="chip-slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>震动</span>
+        </button>
+
+        <button
+          type="button"
+          class="toggle-chip"
+          id="btnShake"
+          aria-pressed="false"
+          title="切换手机摇一摇"
+        >
+          <svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="4" width="8" height="16" rx="1.8" transform="rotate(-12 12 12)" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M4.5 7.5c-.8 1.4-.9 3-.2 4.5M19.5 12c.7 1.5.6 3.1-.2 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>摇一摇</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="tabletop-stage" aria-label="桌面骰盘">
+      <div class="tabletop-rim">
+        <div
+          class="felt-tray"
+          id="feltTray"
+          role="button"
+          tabindex="0"
+          aria-label="骰盘，点击摇骰子"
+        >
+          <span class="corner-stud corner-tl" aria-hidden="true"></span>
+          <span class="corner-stud corner-tr" aria-hidden="true"></span>
+          <span class="corner-stud corner-bl" aria-hidden="true"></span>
+          <span class="corner-stud corner-br" aria-hidden="true"></span>
+
+          <div class="tray-header">
+            <span class="tray-status" id="trayStatus">点击骰盘或下方按钮摇骰</span>
+          </div>
+
+          <div class="dice-stage" id="diceStage">
+            <div class="dice-grid" id="diceGrid" data-count="2"></div>
+
+            <div class="dice-cup" id="diceCup" data-cup-state="closed" hidden aria-hidden="true">
+              <div class="cup-crown">
+                <span class="cup-knob"></span>
+              </div>
+              <div class="cup-body">
+                <div class="cup-highlight"></div>
+                <svg class="cup-crest" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.72"/>
+                  <rect x="20" y="20" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <circle cx="32" cy="32" r="4.5" fill="currentColor"/>
+                </svg>
+                <span class="cup-label" id="cupLabel">已扣盅</span>
+              </div>
+              <div class="cup-rim-band"></div>
+            </div>
+          </div>
+
+          <div class="tray-readout" id="trayReadout" aria-live="polite"></div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-dock" aria-label="控制区">
+      <div class="count-row">
+        <span class="count-label">颗数</span>
+        <div class="count-pills" id="countPills" role="group" aria-label="选择骰子颗数">
+          <button type="button" class="count-pill" data-count="1">1</button>
+          <button type="button" class="count-pill" data-count="2">2</button>
+          <button type="button" class="count-pill" data-count="3">3</button>
+          <button type="button" class="count-pill" data-count="4">4</button>
+          <button type="button" class="count-pill" data-count="5">5</button>
+          <button type="button" class="count-pill" data-count="6">6</button>
+        </div>
+      </div>
+
+      <div class="action-row" id="openActions">
+        <button type="button" class="btn-primary btn-roll" id="btnRollOpen">摇 一 摇</button>
+      </div>
+
+      <div class="action-row cup-actions" id="cupActions" hidden>
+        <button type="button" class="btn-primary btn-cup-roll" id="btnRollCup">摇一摇</button>
+        <button type="button" class="btn-peek" id="btnPeek">按住偷看</button>
+        <button type="button" class="btn-reveal" id="btnReveal">开盖</button>
+      </div>
+
+      <div class="history-section" id="historySection">
+        <div class="history-bar">
+          <button
+            type="button"
+            class="history-toggle"
+            id="btnHistoryToggle"
+            aria-expanded="false"
+            aria-controls="historyListWrap"
+          >
+            <span class="history-title">最近</span>
+            <span class="history-count" id="historyCount">0</span>
+            <span class="history-preview" id="historyPreview">暂无记录</span>
+            <svg class="history-chevron" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 12.5L10 7.5L15 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-clear-history" id="btnClearHistory" disabled>清空</button>
+        </div>
+
+        <div class="history-list-wrap" id="historyListWrap" hidden>
+          <ul class="history-list" id="historyList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
