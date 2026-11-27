@@ -68,6 +68,7 @@ let flickerTimer = null;
 let landTimer = null;
 let toastTimer = null;
 let justLanded = false;
+let activePeekPointerId = null;
 
 function isReducedMotion() {
   return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
@@ -93,6 +94,32 @@ function formatHistoryTime(timestamp) {
   }
 }
 
+function updateDieFace(die, face) {
+  const normalized = Number.isInteger(face) && face >= 1 && face <= MAX_DICE ? face : 1;
+  if (die.dataset.face === String(normalized) && die.firstElementChild) {
+    return;
+  }
+  die.dataset.face = String(normalized);
+  die.setAttribute("aria-label", `${normalized}点`);
+
+  let faceEl = die.firstElementChild;
+  if (!faceEl) {
+    faceEl = document.createElement("div");
+    faceEl.className = "die-face";
+    die.appendChild(faceEl);
+  } else {
+    faceEl.replaceChildren();
+  }
+
+  const slots = PIP_SLOTS[normalized] || PIP_SLOTS[1];
+  const colorClass = normalized === 1 || normalized === 4 ? "pip-red" : "pip-ink";
+  for (const pos of slots) {
+    const pip = document.createElement("span");
+    pip.className = `pip ${colorClass} pip-pos-${pos}`;
+    faceEl.appendChild(pip);
+  }
+}
+
 function createDieElement(face, index, rolling, landed) {
   const die = document.createElement("div");
   die.className = "die";
@@ -101,31 +128,38 @@ function createDieElement(face, index, rolling, landed) {
   } else if (landed) {
     die.classList.add("just-landed");
   }
-  die.dataset.face = String(face);
   die.style.setProperty("--die-index", String(index));
-  die.setAttribute("aria-label", `${face}点`);
-
-  const faceEl = document.createElement("div");
-  faceEl.className = "die-face";
-
-  const slots = PIP_SLOTS[face] || PIP_SLOTS[1];
-  const colorClass = face === 1 || face === 4 ? "pip-red" : "pip-ink";
-  for (const pos of slots) {
-    const pip = document.createElement("span");
-    pip.className = `pip ${colorClass} pip-pos-${pos}`;
-    faceEl.appendChild(pip);
-  }
-
-  die.appendChild(faceEl);
+  updateDieFace(die, face);
   return die;
 }
 
 function renderDiceGrid(values, count, rolling) {
+  const existing = els.diceGrid.children;
+  const canReuse =
+    els.diceGrid.dataset.count === String(count) && existing.length === count;
+
+  if (canReuse) {
+    for (let i = 0; i < count; i++) {
+      const die = existing[i];
+      die.classList.toggle("is-rolling", rolling);
+      die.classList.toggle("just-landed", !rolling && justLanded);
+      updateDieFace(die, values[i] ?? 1);
+    }
+    return;
+  }
+
   els.diceGrid.dataset.count = String(count);
   els.diceGrid.replaceChildren();
   for (let i = 0; i < count; i++) {
     const val = values[i] ?? 1;
     els.diceGrid.appendChild(createDieElement(val, i, rolling, justLanded));
+  }
+}
+
+function flickerOpenDice(values) {
+  const dice = els.diceGrid.children;
+  for (let i = 0; i < dice.length; i++) {
+    updateDieFace(dice[i], values[i] ?? 1);
   }
 }
 
@@ -236,7 +270,7 @@ function renderReadout(state) {
   els.trayReadout.appendChild(totalLine);
 }
 
-function render(displayValuesOverride = null) {
+function render() {
   const state = store.getState();
 
   // Top bar tabs & toggles
@@ -280,8 +314,7 @@ function render(displayValuesOverride = null) {
     els.diceCup.hidden = true;
     els.diceCup.classList.remove("is-shaking");
     els.diceGrid.hidden = false;
-    const displayValues = displayValuesOverride || state.values;
-    renderDiceGrid(displayValues, state.diceCount, state.rolling);
+    renderDiceGrid(state.values, state.diceCount, state.rolling);
   } else {
     els.diceCup.hidden = false;
     els.diceCup.dataset.cupState = state.cupState;
@@ -375,7 +408,7 @@ function triggerRoll(fromUserGesture = true) {
         clearInterval(flickerTimer);
         return;
       }
-      render(rollDice(state.diceCount));
+      flickerOpenDice(rollDice(state.diceCount));
     }, 85);
   }
 
@@ -413,6 +446,7 @@ function beginPeek(e) {
   if (!store.startPeek()) {
     return;
   }
+  activePeekPointerId = e && typeof e.pointerId === "number" ? e.pointerId : null;
   const state = store.getState();
   if (state.settings.sound) {
     sound.playCupLift();
@@ -424,6 +458,7 @@ function beginPeek(e) {
 }
 
 function releasePeek() {
+  activePeekPointerId = null;
   if (!store.endPeek()) {
     return;
   }
@@ -432,6 +467,24 @@ function releasePeek() {
     sound.playCupClose();
   }
   render();
+}
+
+function handlePeekPointerMove(e) {
+  if (store.getState().cupState !== "peeking") {
+    return;
+  }
+  if (activePeekPointerId !== null && e.pointerId !== activePeekPointerId) {
+    return;
+  }
+  const rect = els.btnPeek.getBoundingClientRect();
+  if (
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  ) {
+    releasePeek();
+  }
 }
 
 function onDeviceMotion(event) {
@@ -653,6 +706,7 @@ function bindEvents() {
     }
   });
 
+  window.addEventListener("pointermove", handlePeekPointerMove);
   window.addEventListener("pointerup", releasePeek);
   window.addEventListener("pointercancel", releasePeek);
   window.addEventListener("blur", releasePeek);
